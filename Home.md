@@ -7,24 +7,33 @@ O sparks faz o processamento em sua memória evitando acessos desnecessários de
 
 
 Qual é a função do SparkContext? 
+Permite a aplicação Spark acessar o Cluster com a ajuda do Resource Manager.
+
 Explique com suas palavras o que é Resilient Distributed Datasets (RDD). 
-SparkContext is the entry gate of Apache Sparkfunctionality. The most important step of any Spark driver application is to generate SparkContext. It allows your Spark Application to access Spark Cluster with the help of Resource Manager 
-RDD stands for “Resilient distributed dataset”. It is the basic data structure of Apache Spark. RDD in Apache Spark is an immutable collection of objects which computes on the various nodes of the cluster.
-Resilient, i.e. fault-tolerant with the help of RDD DAG and thus can recompute missing or damaged partitions due to node failures in Spark.
-Distributed, since Data resides on multiple nodes.
-Dataset represents records of the data you work with.
+A base do Spark que é imutável  coleção imutável de objetos que computam em vários dadoss aglomerados em um cluster. Ele persiste e recomputa qualquer tipo de erro ou dano nas partições no Spark, podendo ser distribuído em múltiplos nós e permitindo com que você trabalhe apenas com os dados que sejam relevantes.
+
 
 GroupByKey é menos eficiente que reduceByKey em grandes dataset. Por quê? 
+Os dois conseguem te devolver os mesmo resultados, porém com o GroupByKey ele agrupar os dados comuns em uma chave antes mesmo de fazer a pesquisa dentro de um banco/nodes.
 
-While both reducebykey and groupbykey will produce the same answer, the reduceByKey example works much better on a large dataset. That's because Spark knows it can combine output with a common key on each partition before shuffling the data.
 
-
-Este documento é confidencial e não pode ser distribuído, copiado em parte ou na sua totalidade Explique o que o código Scala abaixo faz. 
+Explique o que o código Scala abaixo faz. 
 val textFile = sc.textFile("hdfs://...") 
+textFile está guardando um arquivo do HDFS;
+
+
 val counts = textFile.flatMap(line => line.split(" ")) 
+Counts está armazenando os valores encontrados dentro do textFiles que passaram por um tratamento de flatMap, que por sua vez lê o arquivo e consegue ver quais são as chaves do dicionário representadas pelo split de " ".
+
 .map(word => (word, 1)) 
+O map agira como um array, amazenando na variável word a primeira letra de cada palavra do array.
+
 .reduceByKey(_ + _) 
+Ira fazer o agrupamento.
+
 counts.saveAsTextFile("hdfs://...") 
+Salvará o arquivo dentro do HDFS como texto.
+
 HTTP requests to the NASA Kennedy Space Center WWW server 
 Fonte oficial do dateset: http://ita.ee.lbl.gov/html/contrib/NASA- HTTP.html 
 Dados: 
